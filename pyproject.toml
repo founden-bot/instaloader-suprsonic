@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "instaloader-suprsonic"
+version = "0.1.0"
+description = "Drop-in Instagram Reels and video downloader for cloud servers where instaloader hits 401 Unauthorized or LoginRequiredException. No cookies, no burner accounts, no proxies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Suprsonic", email = "support@suprsonic.ai" }]
+keywords = [
+    "instaloader",
+    "instagram",
+    "instagram-reels",
+    "reels",
+    "instagram-downloader",
+    "instagram-api",
+    "video-downloader",
+    "mp4",
+    "transcription",
+    "subtitles",
+    "cloud-server",
+    "suprsonic",
+]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Topic :: Multimedia :: Video",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+instaloader-suprsonic = "instaloader_suprsonic.cli:main"
+
+[project.urls]
+Homepage = "https://suprsonic.ai/integrations/instaloader?utm_source=instaloader&utm_medium=pypi"
+Pricing = "https://suprsonic.ai/plans?utm_source=instaloader&utm_medium=pypi"
+Source = "https://github.com/founden-bot/instaloader-suprsonic"
+Issues = "https://github.com/founden-bot/instaloader-suprsonic/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["instaloader_suprsonic"]
+
+[tool.hatch.build.targets.sdist]
+include = ["instaloader_suprsonic/", "tests/test_instaloader.py", "README.md", "LICENSE"]

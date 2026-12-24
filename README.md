@@ -1,0 +1,86 @@
+# instaloader-suprsonic
+
+Drop-in Instagram Reels and video downloader for cloud servers where `instaloader` fails with `401 Unauthorized` or `LoginRequiredException`.
+
+```
+HTTP Error 401: Please wait a few minutes before you try again.
+instaloader.exceptions.LoginRequiredException: Login required to access this resource.
+```
+
+`instaloader` works on a home connection and then fails on AWS, Google Cloud, Azure, Vercel, Render, or Docker because Instagram blocks unauthenticated data-center IPs and locks burner sessions behind login checkpoints. With `instaloader-suprsonic`, your code keeps the familiar `Instaloader` and `Post.from_shortcode` surface, and media comes through [Suprsonic's video API](https://suprsonic.ai/apis/video-download?utm_source=instaloader&utm_medium=readme) with **zero cookies, zero burner Instagram accounts, zero residential proxies, and zero runtime dependencies**.
+
+## Install
+
+```bash
+pip install instaloader-suprsonic
+export SUPRSONIC_API_KEY=omk_...
+```
+
+New accounts start with **25 free credits** (no credit card required, enough for 8 MP4 Reel downloads or 8 Reel transcriptions): [get a free API key](https://suprsonic.ai/get-api-key?utm_source=instaloader&utm_medium=readme).
+
+## Drop-in Python usage
+
+```python
+from instaloader_suprsonic import Instaloader, Post  # was: import instaloader
+
+L = Instaloader()
+post = Post.from_shortcode(L.context, "EXAMPLE_SHORTCODE")
+saved_path = L.download_post(post, target="reels")
+print("Saved:", saved_path)
+```
+
+Or download directly in one call from a full Instagram Reel URL (also works on TikTok, YouTube, X, and Facebook):
+
+```python
+from instaloader_suprsonic import download_reel
+
+path = download_reel("https://www.instagram.com/reel/EXAMPLE_SHORTCODE/", output_dir="reels")
+```
+
+## Transcribe an Instagram Reel or generate SRT/WebVTT subtitles directly
+
+Instagram Reels rarely expose caption tracks. Skip downloading the MP4 and running Whisper altogether by passing the Reel URL directly to `transcribe_reel` or `generate_subtitles`:
+
+```python
+from instaloader_suprsonic import transcribe_reel, generate_subtitles
+
+transcript = transcribe_reel("https://www.instagram.com/reel/EXAMPLE_SHORTCODE/", by_speaker=True)
+print(transcript["text"])
+
+srt = generate_subtitles("https://www.instagram.com/reel/EXAMPLE_SHORTCODE/", format="srt")
+```
+
+## CLI
+
+```bash
+# Download MP4 (3 credits)
+instaloader-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ -o reels
+
+# Download MP3 audio only (2 credits)
+instaloader-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --audio -o audio
+
+# Transcribe directly from the Reel URL (3 credits up to 10 min)
+instaloader-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --transcribe
+
+# Generate SRT or WebVTT subtitles (2 credits up to 10 min)
+instaloader-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --subtitles srt
+```
+
+## Pricing
+
+| Action | Credits | Notes |
+|---|---|---|
+| Download Reel / video as MP4 | 3 credits | Any length up to 3 hours |
+| Download audio only as MP3 | 2 credits | Direct MP3 extraction |
+| Fetch metadata (`Post.from_shortcode`) | 1 credit | Title, uploader, duration, thumbnail |
+| Transcribe Reel directly from URL | 3 credits | First 10 min (+1 cr per extra 2 min), speaker labels & timestamps |
+| Generate SRT / WebVTT subtitles | 2 credits | First 10 min (+1 cr per extra 2 min) |
+| Private, deleted, or failed request | **0 credits** | Failed calls are never billed |
+
+25 credits are free on email confirmation. After that, non-expiring one-time packs start at **$9 for 500 credits** (~166 MP4 Reels) and **$25 for 2,000 credits** (~666 MP4 Reels), with no monthly subscription required ([see plans and packs](https://suprsonic.ai/plans?utm_source=instaloader&utm_medium=readme)).
+
+## Scope and disclaimer
+
+Works on public Instagram Reels, video posts, TikTok, YouTube, X, and Facebook URLs. Private accounts, deleted posts, and login-only media cannot be downloaded and cost 0 credits.
+
+Made by [Suprsonic](https://suprsonic.ai?utm_source=instaloader&utm_medium=readme), MIT licensed, and not affiliated with Instagram, Meta, or the instaloader project. Download only content you have the right to use.
