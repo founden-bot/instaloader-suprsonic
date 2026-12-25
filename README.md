@@ -1,13 +1,24 @@
-# instaloader-suprsonic
+# Instagram Reels download API for Python
 
-Drop-in Instagram Reels and video downloader for cloud servers where `instaloader` fails with `401 Unauthorized` or `LoginRequiredException`.
+`instaloader-suprsonic` downloads public Instagram Reels and video posts by link, as MP4 or only the sound as MP3. It is a Python client of a
+hosted API, so it works from a server or a serverless function: no Instagram login, no cookies, no proxies, and nothing else to install.
+
+```python
+from instaloader_suprsonic import download_reel
+
+path = download_reel("https://www.instagram.com/reel/EXAMPLE_SHORTCODE/", output_dir="reels")
+```
+
+Coming from [instaloader](https://github.com/instaloader/instaloader)? `Instaloader` and `Post.from_shortcode` are here under the same names. instaloader is free and
+works well at home. On a cloud server Instagram answers it with these, and that is what this package is for:
 
 ```
 HTTP Error 401: Please wait a few minutes before you try again.
 instaloader.exceptions.LoginRequiredException: Login required to access this resource.
 ```
 
-`instaloader` works on a home connection and then fails on AWS, Google Cloud, Azure, Vercel, Render, or Docker because Instagram blocks unauthenticated data-center IPs and locks burner sessions behind login checkpoints. With `instaloader-suprsonic`, your code keeps the familiar `Instaloader` and `Post.from_shortcode` surface, and media comes through [Suprsonic's video API](https://suprsonic.ai/apis/video-download?utm_source=instaloader&utm_medium=readme) with **zero cookies, zero burner Instagram accounts, zero residential proxies, and zero runtime dependencies**.
+Not on Python? The same API takes the link with
+[one POST request](https://suprsonic.ai/apis/video-download?utm_source=instaloader&utm_medium=readme) from any language.
 
 ## Install
 
@@ -16,7 +27,7 @@ pip install instaloader-suprsonic
 export SUPRSONIC_API_KEY=omk_...
 ```
 
-New accounts start with **25 free credits** (no credit card required, enough for 8 MP4 Reel downloads or 8 Reel transcriptions): [get a free API key](https://suprsonic.ai/get-api-key?utm_source=instaloader&utm_medium=readme).
+A key comes with **25 free credits** once your email is confirmed (no card, enough for 8 Reels): [get a free API key](https://suprsonic.ai/get-api-key?utm_source=instaloader&utm_medium=readme).
 
 ## Drop-in Python usage
 
