@@ -70,7 +70,7 @@ instaloader-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --subtit
 
 | Action | Credits | Notes |
 |---|---|---|
-| Download Reel / video as MP4 | 3 credits | Any length up to 3 hours |
+| Download Reel / video as MP4 | 3 credits | Any length up to 12 hours |
 | Download audio only as MP3 | 2 credits | Direct MP3 extraction |
 | Fetch metadata (`Post.from_shortcode`) | 1 credit | Title, uploader, duration, thumbnail |
 | Transcribe Reel directly from URL | 3 credits | First 10 min (+1 cr per extra 2 min), speaker labels & timestamps |
