@@ -32,7 +32,7 @@ from .exceptions import (
     NotReady,
 )
 
-__version__ = "0.1.1"
+__version__ = "0.1.4"
 __all__ = [
     "Instaloader",
     "InstaloaderContext",
@@ -103,11 +103,17 @@ class InstaloaderContext:
     max_wait_seconds: float = LONGEST_WAIT
 
     def resolve_key(self) -> str:
-        key = (self.api_key or os.environ.get("SUPRSONIC_API_KEY", "")).strip()
+        saved = ""
+        try:
+            root = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+            saved = (root / "suprsonic" / "key").read_text(encoding="utf-8").strip()
+        except (OSError, ValueError, RuntimeError):
+            saved = ""
+        key = (self.api_key or os.environ.get("SUPRSONIC_API_KEY") or saved).strip()
         if not key:
             raise NoKey(
-                f"instaloader-suprsonic needs an API key: set SUPRSONIC_API_KEY or pass api_key=... "
-                f"(get 25 free credits at {KEY_PAGE}, no credit card required)"
+                f"instaloader-suprsonic needs an API key: run `uvx suprsonic login` (saves ~/.config/suprsonic/key), "
+                f"set SUPRSONIC_API_KEY, or pass api_key=... (25 free credits at {KEY_PAGE}, no credit card required)"
             )
         return key
 
