@@ -88,7 +88,7 @@ instaloader-suprsonic https://www.instagram.com/reel/EXAMPLE_SHORTCODE/ --subtit
 | Generate SRT / WebVTT subtitles | 2 credits | First 10 min (+1 cr per extra 2 min) |
 | Private, deleted, or failed request | **0 credits** | Failed calls are never billed |
 
-25 credits are free on email confirmation. After that, non-expiring one-time packs start at **$9 for 500 credits** (~166 MP4 Reels) and **$25 for 2,000 credits** (~666 MP4 Reels), with no monthly subscription required ([see plans and packs](https://suprsonic.ai/plans?utm_source=instaloader&utm_medium=readme)).
+25 credits are free on email confirmation. After that, one-time packs, valid for 12 months, start at **$9 for 500 credits** (~166 MP4 Reels) and **$25 for 2,000 credits** (~666 MP4 Reels), with no monthly subscription required ([see plans and packs](https://suprsonic.ai/plans?utm_source=instaloader&utm_medium=readme)).
 
 ## Scope and disclaimer
 

@@ -32,7 +32,7 @@ from .exceptions import (
     NotReady,
 )
 
-__version__ = "0.1.4"
+__version__ = "0.1.5"
 __all__ = [
     "Instaloader",
     "InstaloaderContext",
@@ -182,7 +182,7 @@ class InstaloaderContext:
         payment_url = error.get("payment_url")
         if status == 402:
             link = payment_url or PACK_PAGE
-            msg = detail if link in detail else f"{detail} Top up non-expiring credits ($9 for 500 credits): {link}"
+            msg = detail if link in detail else f"{detail} Add 500 prepaid credits ($9): {link}"
             raise InsufficientCredits(msg, status=402, payment_url=link)
         if status in (401, 403):
             raise BadResponseException(f"Suprsonic refused the API key: {detail}", status=status)
